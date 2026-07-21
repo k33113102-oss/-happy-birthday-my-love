@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday My Love 💙</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;min-height:100%;font-family:"Trebuchet MS","Noto Sans Thai",sans-serif}
+body{
+  background:linear-gradient(135deg,#dff4ff,#f8fbff 48%,#cfeeff);
+  color:#24415a;overflow-x:hidden
+}
+.screen{
+  min-height:100vh;display:none;align-items:center;justify-content:center;
+  padding:28px 18px;position:relative;overflow:hidden
+}
+.screen.active{display:flex}
+.card{
+  width:min(680px,100%);background:rgba(255,255,255,.88);
+  border:1px solid rgba(255,255,255,.9);border-radius:30px;padding:34px 24px;
+  box-shadow:0 20px 60px rgba(48,112,150,.18);text-align:center;
+  backdrop-filter:blur(10px);z-index:2
+}
+h1{margin:0 0 12px;font-size:clamp(30px,8vw,56px);color:#397da8}
+h2{font-size:clamp(25px,6vw,40px);color:#397da8;margin:8px 0 14px}
+p{line-height:1.9}
+button{
+  border:0;border-radius:999px;padding:14px 25px;background:#4d9bc7;color:white;
+  font-size:17px;font-weight:bold;cursor:pointer;box-shadow:0 8px 20px rgba(77,155,199,.28);
+  transition:.2s
+}
+button:hover{transform:translateY(-2px)}
+input{
+  width:min(280px,100%);padding:15px;border:2px solid #b9dff1;border-radius:18px;
+  text-align:center;font-size:22px;letter-spacing:6px;outline:none
+}
+.hint{font-size:14px;color:#7895a7}
+.error{color:#df6675;min-height:25px}
+.hearts{position:absolute;inset:0;pointer-events:none}
+.heart{position:absolute;bottom:-40px;font-size:22px;animation:float 7s linear infinite;opacity:.65}
+@keyframes float{to{transform:translateY(-110vh) rotate(30deg);opacity:0}}
+.cake{font-size:110px;filter:drop-shadow(0 12px 15px rgba(40,100,140,.18));margin:10px}
+.candles{display:flex;justify-content:center;gap:10px;min-height:55px;flex-wrap:wrap;margin:14px}
+.candle{font-size:42px;cursor:pointer;animation:pop .35s}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+.instruction{font-size:18px;color:#50738a}
+.photo-wrap{position:relative;width:min(430px,90vw);margin:15px auto 20px}
+.photo-wrap img{
+  width:100%;max-height:60vh;object-fit:contain;border-radius:24px;
+  box-shadow:0 18px 45px rgba(33,88,120,.22);background:white;padding:7px;
+  animation:photoIn .7s
+}
+@keyframes photoIn{from{opacity:0;transform:scale(.8) rotate(-3deg)}to{opacity:1;transform:scale(1) rotate(0)}}
+.caption{font-size:19px;color:#47718a;min-height:35px}
+.letter{
+  text-align:left;white-space:pre-line;line-height:2.05;font-size:17px;
+  max-height:62vh;overflow:auto;padding:8px 4px
+}
+.final{font-size:22px;line-height:1.8;color:#397da8}
+.small{font-size:14px;color:#7795a8}
+.confetti{font-size:45px;margin:10px}
+</style>
+</head>
+<body>
+
+<div class="screen active" id="s1">
+  <div class="hearts" id="hearts"></div>
+  <div class="card">
+    <div class="confetti">💙 ✨ 💙</div>
+    <h1>Happy Birthday My Love</h1>
+    <p>มีบางอย่างอยากให้อ้วนเปิดดูนะ<br>แต่ก่อนจะเข้าไป... อ้วนต้องรู้รหัสลับก่อน 🤫</p>
+    <input id="pin" type="password" inputmode="numeric" maxlength="6" placeholder="••••••">
+    <p class="hint">คำใบ้: วันสำคัญของเราสองคน 💙</p>
+    <p class="error" id="error"></p>
+    <button onclick="unlock()">🔓 Unlock</button>
+  </div>
+</div>
+
+<div class="screen" id="s2">
+  <div class="card">
+    <div class="confetti">🎂💙🎂</div>
+    <h2>Happy Birthday อ้วนนนน</h2>
+    <p>วันนี้วันเกิดอ้วนแล้ววว<br>แต่เค้กยังไม่มีเทียนเลย<br>ช่วยน้องปักเทียนให้อ้วนหน่อยได้มั้ย 🕯️</p>
+    <div class="cake">🎂</div>
+    <div class="candles" id="candles"></div>
+    <p class="instruction" id="candleText">กดที่เทียนเพื่อปักลงบนเค้ก<br>ปักครบ 3 เล่มแล้วค่อยเป่าเทียนนะ 🕯️</p>
+    <button id="blowBtn" style="display:none" onclick="blow()">💨 เป่าเทียน</button>
+  </div>
+</div>
+
+<div class="screen" id="s3">
+  <div class="card">
+    <div class="confetti">✨🕯️✨</div>
+    <h2>หลับตา... อธิษฐานก่อนนะ</h2>
+    <p>ขอให้คำอธิษฐานของอ้วนเป็นจริงทุกอย่างเลยนะ 💙</p>
+    <button onclick="showPhotos()">พร้อมแล้ว 💨</button>
+  </div>
+</div>
+
+<div class="screen" id="s4">
+  <div class="card">
+    <h2>Every picture has a story... 📸</h2>
+    <p>และทุกเรื่องราวของเรา<br>เป็นความทรงจำที่น้องอยากเก็บไว้ตลอดไป 💙</p>
+    <div class="photo-wrap"><img id="photo" src="images/photo1.jpeg"></div>
+    <div class="caption" id="caption"></div>
+    <p class="small" id="photoCount"></p>
+    <button onclick="nextPhoto()">รูปต่อไป 💙</button>
+  </div>
+</div>
+
+<div class="screen" id="s5">
+  <div class="card">
+    <div class="confetti">💌💙💌</div>
+    <h2>จดหมายจากน้องถึงอ้วน</h2>
+    <div class="letter">
+Happy Birthday  สุขสันวันเกิดนะอ้วนน🍰💙
+
+ขอบคุณที่เข้ามาเป็นส่วนหนึ่งและเป็นทุกอย่างในชีวิตน้องง
+ขอบคุณสำหรับทุกช่วงเวลาที่เรามีและได้ใช้ร่วมกัน
+ทั้งวันที่มีความสุข วันที่เราหัวเราะด้วยกัน
+และวันที่เราไม่เข้าใจกัน ทะเลาะกันแต่เราก็ไม่ทิ้งกันไปไหน
+ขอบคุณที่คอยซัพพอร์ตน้องในทุกๆเรื่อง
+ขอบคุณทุกๆอย่างเลยน่าาที่รัก
+
+น้องอยากให้อ้วนรู้ว่าอ้วนอะเป็นคนสำคัญกับน้องมากๆเลยนะ 
+เป็นทั้งพี่ที่คอยเตือน เป็นทั้งน้องเวลาโดนน้องดุ5555 และเป็นทั้งเพื่อน 
+เป็นพื้นที่ปลอดภัยของน้องที่น้องกล้าเปิดใจเล่าในทุกๆเรื่อง
+
+น้องขอโทษอ้วนจากใจจริงๆ ขอโทษที่ทำตัวแย่ นิสัยแย่ๆ ขอโทษที่ทำให้อ้วนไม่เชื่อใจน้อง 
+ขอโทษทุกๆเรื่องที่ทำให้อ้วนเสียใจและผิดหวัง น้องรักอ้วนมากๆเลยนะ ไม่เคยคิดจริงๆว่าจะมีคนอื่นให้อ้วนดูโง่ อ้วนทำใจให้สบายได้เลยยยย
+
+พูดมาเยอะล๊าา มาอวยพรดีฟ่าาาา
+
+น้องขอให้ปีนี้ เป็นปีที่21ที่ดีนะ
+ขอให้อ้วนมีความสุขในทุกๆวัน
+มีแต่คนรักคนเอ็นดู
+ขอให้ปีนี้งานปังๆ เงินเยอะๆ ผ่อนรถได้ครบไวๆ
+ขอให้สุขภาพร่างกายแข็งแรง อยู่กับน้องไปนานแสนนานนน
+ขอให้อ้วนไม่เหนื่อย 
+และก็ ไม่ว่าจะเจออะไร ไม่ว่าอะไรจะเกิดขึ้น
+น้องจะอยู่ข้างๆอ้วนเสมอนะ จะไม่อยู่ต่อเมื่ออ้วนไล่น้องไป
+
+สุดท้ายยนี้ สุขสันวันเกิดนะคนเก่งของน้อง😻😻
+น้องรักอ้วนที่สุดในโลกเลยน่าาาา รักมากๆสุดหัวใจ
+    </div>
+    <br>
+    <button onclick="finish()">อ่านจบแล้ว 💙</button>
+  </div>
+</div>
+
+<div class="screen" id="s6">
+  <div class="hearts" id="hearts2"></div>
+  <div class="card">
+    <div class="confetti">🎂🎉💙🎉🎂</div>
+    <h1>Happy Birthday My Love</h1>
+    <p class="final">
+      สุขสันต์วันเกิดนะคนเก่งของน้อง 😻😻<br>
+      น้องรักอ้วนที่สุดในโลกเลยน่าาาา<br>
+      <b>รักมากๆสุดหัวใจ 💙</b>
+    </p>
+    <p>— จากน้อง ถึงอ้วน 💙</p>
+  </div>
+</div>
+
+<audio id="music" loop preload="none">
+  <!-- ใส่ไฟล์เพลงชื่อ music.mp3 ไว้ในโฟลเดอร์เดียวกับ index.html เพื่อเปิดเพลง -->
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const screens=[...document.querySelectorAll('.screen')];
+function go(n){screens.forEach((s,i)=>s.classList.toggle('active',i===n-1));window.scrollTo(0,0)}
+function unlock(){
+  const pin=document.getElementById('pin').value;
+  if(pin==='260666'){
+    go(2);
+    setupCandles();
+    const m=document.getElementById('music');
+    m.play().catch(()=>{});
+  }else{
+    document.getElementById('error').textContent='อุ๊บส์! ลองนึกดี ๆ อีกครั้งนะ 🤭';
+  }
+}
+document.getElementById('pin').addEventListener('keydown',e=>{if(e.key==='Enter')unlock()});
+
+let candleCount=0;
+function setupCandles(){
+  const box=document.getElementById('candles');box.innerHTML='';
+  candleCount=0;
+  document.getElementById('blowBtn').style.display='none';
+  document.getElementById('candleText').innerHTML='กดที่เทียนเพื่อปักลงบนเค้ก<br>ปักครบ 3 เล่มแล้วค่อยเป่าเทียนนะ 🕯️';
+  for(let i=0;i<3;i++){
+    const c=document.createElement('span');c.className='candle';c.textContent='🕯️';
+    c.onclick=()=>{if(!c.dataset.done){c.dataset.done='1';c.style.transform='translateY(-10px)';candleCount++;if(candleCount===3){document.getElementById('candleText').textContent='เก่งมากกก! ตอนนี้อธิษฐานแล้วเป่าเทียนได้เลย 💙';document.getElementById('blowBtn').style.display='inline-block'}}};
+    box.appendChild(c);
+  }
+}
+function blow(){go(3)}
+const photos=['photo1.jpeg','photo2.jpeg','photo3.jpeg','photo4.jpeg','photo5.jpeg','photo6.jpeg','photo7.jpeg'];
+const captions=[
+'ขอบคุณที่เข้ามาเป็นส่วนหนึ่งในชีวิตน้องนะ 💙',
+'ขอบคุณสำหรับทุกช่วงเวลาที่เราได้ใช้ร่วมกัน',
+'ทั้งวันที่เราหัวเราะ และวันที่เราไม่เข้าใจกัน',
+'แต่สุดท้ายเราก็ยังไม่ทิ้งกันไปไหน 🫶',
+'อ้วนคือคนสำคัญและเป็นพื้นที่ปลอดภัยของน้อง',
+'ขอให้เรามีความทรงจำดี ๆ ด้วยกันอีกเยอะ ๆ เลยนะ',
+'และรูปของเราจะเพิ่มขึ้นไปเรื่อย ๆ ในทุกปี 💙'
+];
+let p=0;
+function showPhotos(){go(4);p=0;renderPhoto()}
+function renderPhoto(){
+ document.getElementById('photo').src='images/'+photos[p];
+ document.getElementById('caption').textContent=captions[p];
+ document.getElementById('photoCount').textContent=`${p+1} / ${photos.length}`;
+}
+function nextPhoto(){if(p<photos.length-1){p++;renderPhoto()}else{go(5)}}
+function finish(){go(6);makeHearts('hearts2')}
+function makeHearts(id){
+ const box=document.getElementById(id);if(!box)return;
+ for(let i=0;i<18;i++){
+  const h=document.createElement('span');h.className='heart';h.textContent='💙';
+  h.style.left=Math.random()*100+'%';h.style.animationDelay=Math.random()*5+'s';
+  h.style.fontSize=(16+Math.random()*22)+'px';box.appendChild(h);
+ }
+}
+makeHearts('hearts');
+</script>
+</body>
+</html>
